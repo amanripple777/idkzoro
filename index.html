@@ -3,393 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#06070d" />
-  <title>Zoro — Web Developer &amp; Designer for Businesses</title>
-  <meta name="description" content="Zoro builds fast, modern, conversion-focused websites for businesses. Custom design, smooth animations, and code that ships. Currently accepting new projects." />
-  <meta property="og:title" content="Zoro — Web Developer for Businesses" />
-  <meta property="og:description" content="Fast, modern, conversion-focused websites with smooth animations and clean code." />
-  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0e0e0f" />
+  <title>Zoro — I build sites that make agencies look slow</title>
+  <meta name="description" content="17-year-old web developer shipping fast, handcrafted websites for real businesses. No templates. No excuses. Just results." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
   <!-- Custom cursor -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-  <!-- Scroll progress bar -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Scroll progress -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <!-- Animated particle background -->
-  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <div class="glow glow-1" aria-hidden="true"></div>
-  <div class="glow glow-2" aria-hidden="true"></div>
-
-  <!-- Preloader -->
-  <div class="preloader" id="preloader">
-    <div class="preloader__inner">
-      <div class="preloader__logo">ZORO</div>
-      <div class="preloader__bar"><span id="preloaderBar"></span></div>
-      <div class="preloader__pct" id="preloaderPct">0%</div>
-    </div>
-  </div>
-
-  <!-- Navbar -->
+  <!-- Nav -->
   <header class="nav" id="nav">
-    <a href="#home" class="nav__logo" data-cursor="hover">
-      <span class="nav__logo-mark">Z</span>
-      <span class="nav__logo-text">ZORO<span class="nav__logo-dot">.</span></span>
-    </a>
+    <a href="#top" class="nav__logo">zoro<span>.</span></a>
     <nav class="nav__links" id="navLinks">
-      <a href="#about" data-cursor="hover">About</a>
-      <a href="#services" data-cursor="hover">Services</a>
-      <a href="#work" data-cursor="hover">Work</a>
-      <a href="#process" data-cursor="hover">Process</a>
-      <a href="#pricing" data-cursor="hover">Pricing</a>
-      <a href="#contact" class="nav__cta" data-cursor="hover">Let's talk</a>
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="#services">services</a>
+      <a href="#contact" class="nav__cta">let's talk →</a>
     </nav>
-    <button class="nav__burger" id="navBurger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+    <button class="nav__burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span>
     </button>
   </header>
 
   <main>
     <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero__inner">
-        <div class="hero__badge reveal" data-cursor="hover">
-          <span class="hero__badge-dot"></span>
-          Available — accepting new projects for Q3 2026
+    <section class="hero" id="top">
+      <div class="hero__left">
+        <div class="hero__tag">
+          <span class="hero__dot"></span>
+          open for projects — Q3 2026
         </div>
         <h1 class="hero__title">
-          <span class="hero__line"><span class="hero__word">I build</span></span>
-          <span class="hero__line"><span class="hero__word hero__word--grad">websites</span></span>
-          <span class="hero__line"><span class="hero__word">that grow businesses.</span></span>
+          <span class="hero__line">I'm <em>Zoro</em>.</span>
+          <span class="hero__line">I build sites that</span>
+          <span class="hero__line">make agencies</span>
+          <span class="hero__line"><span class="highlight">look slow</span>.</span>
         </h1>
-        <p class="hero__sub reveal">
-          Hi, I'm <strong>Zoro</strong> — a web developer &amp; designer. I turn brands into
-          fast, beautiful, conversion-focused websites with
-          <span class="hero__typed" id="typed"></span><span class="hero__caret">|</span>
+        <p class="hero__desc">
+          17 years old. Self-taught. I design and hand-code websites for
+          businesses that actually care how their brand shows up online.
+          No page builders. No recycled templates. Just fast, clean,
+          <span id="typed"></span><span class="caret">|</span>
         </p>
-        <div class="hero__actions reveal">
-          <a href="#work" class="btn btn--primary" data-cursor="hover">
-            View my work
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#contact" class="btn btn--ghost" data-cursor="hover">Start a project</a>
-        </div>
-        <div class="hero__stats reveal">
-          <div class="stat"><span class="stat__num" data-count="40">0</span><span class="stat__plus">+</span><span class="stat__label">Projects shipped</span></div>
-          <div class="stat"><span class="stat__num" data-count="100">0</span><span class="stat__plus">%</span><span class="stat__label">Client satisfaction</span></div>
-          <div class="stat"><span class="stat__num" data-count="98">0</span><span class="stat__label">Avg. Lighthouse score</span></div>
+        <div class="hero__actions">
+          <a href="#work" class="btn">see my work</a>
+          <a href="#contact" class="btn btn--outline">start a project</a>
         </div>
       </div>
-      <div class="hero__scroll" aria-hidden="true">
-        <span>Scroll</span>
-        <div class="hero__scroll-line"></div>
+      <div class="hero__right" aria-hidden="true">
+        <div class="hero__shape">
+          <canvas id="heroCanvas"></canvas>
+        </div>
+        <div class="hero__badge">40+ sites shipped</div>
       </div>
     </section>
 
     <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Web Design</span><span class="marquee__dot">✦</span>
-        <span>Frontend Development</span><span class="marquee__dot">✦</span>
-        <span>Landing Pages</span><span class="marquee__dot">✦</span>
-        <span>E-commerce</span><span class="marquee__dot">✦</span>
-        <span>Animations &amp; VFX</span><span class="marquee__dot">✦</span>
-        <span>SEO &amp; Performance</span><span class="marquee__dot">✦</span>
-        <span>Brand Identity</span><span class="marquee__dot">✦</span>
-        <span>Web Design</span><span class="marquee__dot">✦</span>
-        <span>Frontend Development</span><span class="marquee__dot">✦</span>
-        <span>Landing Pages</span><span class="marquee__dot">✦</span>
-        <span>E-commerce</span><span class="marquee__dot">✦</span>
-        <span>Animations &amp; VFX</span><span class="marquee__dot">✦</span>
-        <span>SEO &amp; Performance</span><span class="marquee__dot">✦</span>
-        <span>Brand Identity</span><span class="marquee__dot">✦</span>
+    <div class="tape" aria-hidden="true">
+      <div class="tape__track">
+        <span>Web Design</span><span>Frontend Dev</span><span>Landing Pages</span>
+        <span>E-commerce</span><span>Animations</span><span>Performance</span>
+        <span>Brand Sites</span><span>SEO</span>
+        <span>Web Design</span><span>Frontend Dev</span><span>Landing Pages</span>
+        <span>E-commerce</span><span>Animations</span><span>Performance</span>
+        <span>Brand Sites</span><span>SEO</span>
       </div>
     </div>
 
-    <!-- ABOUT -->
-    <section class="section about" id="about">
-      <div class="section__head reveal">
-        <span class="section__kicker">01 — About</span>
-        <h2 class="section__title">Young, hungry, and obsessed with the details.</h2>
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="section__label">selected work</div>
+      <div class="work">
+        <article class="case">
+          <div class="case__visual case__visual--1">
+            <span class="case__no">01</span>
+          </div>
+          <div class="case__info">
+            <h3>Lumen Studio</h3>
+            <p>Photography studio. Full-screen animated gallery. <strong>Bounce rate dropped 34%</strong> after launch.</p>
+            <div class="case__stack">HTML / CSS / GSAP / SEO</div>
+          </div>
+        </article>
+        <article class="case case--reverse">
+          <div class="case__visual case__visual--2">
+            <span class="case__no">02</span>
+          </div>
+          <div class="case__info">
+            <h3>Nori Coffee Co.</h3>
+            <p>Local roastery e-commerce store. Clean checkout. <strong>Online sales up 2.4× in 3 months.</strong></p>
+            <div class="case__stack">Shopify / Liquid / JS / UX</div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case__visual case__visual--3">
+            <span class="case__no">03</span>
+          </div>
+          <div class="case__info">
+            <h3>Apex Fitness</h3>
+            <p>Bold gym site with scroll-triggered animations. Membership sign-ups <strong>increased 60%</strong>.</p>
+            <div class="case__stack">React / GSAP / Forms / CMS</div>
+          </div>
+        </article>
+        <article class="case case--reverse">
+          <div class="case__visual case__visual--4">
+            <span class="case__no">04</span>
+          </div>
+          <div class="case__info">
+            <h3>FitTrack Dashboard</h3>
+            <p>Clean analytics app for a fitness coach. Interactive charts, dark mode, real-time data.</p>
+            <div class="case__stack">React / Charts.js / API / Auth</div>
+          </div>
+        </article>
       </div>
-      <div class="about__grid">
-        <div class="about__text reveal">
-          <p>I started building websites because I kept seeing great local businesses with online presences that didn't match how good they actually were. A slow, dated site costs real customers — so I decided to fix that.</p>
-          <p>Today I design and build <strong>custom, high-performance websites</strong> that load in milliseconds, look stunning on every device, and are built to turn visitors into customers. No bloated templates. No cutting corners.</p>
-          <p>I'm self-taught, relentless about quality, and I treat every client's project like it's my own brand on the line — because my reputation rides on it.</p>
-          <div class="about__signature">— Zoro</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section__label">about</div>
+      <div class="about">
+        <div class="about__text">
+          <h2>I started because local businesses deserved better.</h2>
+          <p>
+            Every good restaurant, gym, and studio in my town had either
+            a free Wix template or a site that looked like it was last
+            touched in 2014. I kept thinking "I could do this way better."
+            So I learned to code, and then I proved it.
+          </p>
+          <p>
+            I'm self-taught. I obsess over details most people never
+            notice — the 200ms animation timing, the typography scale,
+            the way a button feels when you hover it. That's what separates
+            a good site from one that actually makes people trust your brand
+            enough to pay.
+          </p>
+          <p>
+            I don't use page builders. I write every line. My sites load fast,
+            rank well, and look like nothing your competitors have.
+          </p>
         </div>
-        <div class="about__cards">
-          <div class="about__card reveal" data-cursor="hover">
-            <div class="about__card-icon">⚡</div>
-            <h3>Performance first</h3>
-            <p>Every site is optimized for speed and Core Web Vitals. Fast sites rank higher and convert better.</p>
+        <div class="about__aside">
+          <div class="about__stat">
+            <span class="about__stat-num" data-count="40">0</span>
+            <span class="about__stat-label">projects shipped</span>
           </div>
-          <div class="about__card reveal" data-cursor="hover">
-            <div class="about__card-icon">🎯</div>
-            <h3>Conversion focused</h3>
-            <p>Beautiful is the baseline. I design with one goal: turning your traffic into paying customers.</p>
+          <div class="about__stat">
+            <span class="about__stat-num" data-count="100">0</span><span class="about__stat-pct">%</span>
+            <span class="about__stat-label">clients happy</span>
           </div>
-          <div class="about__card reveal" data-cursor="hover">
-            <div class="about__card-icon">🤝</div>
-            <h3>Direct &amp; reliable</h3>
-            <p>You work with me directly. Clear communication, fast replies, and deadlines I actually hit.</p>
+          <div class="about__stat">
+            <span class="about__stat-num" data-count="98">0</span>
+            <span class="about__stat-label">avg lighthouse score</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="section services" id="services">
-      <div class="section__head reveal">
-        <span class="section__kicker">02 — Services</span>
-        <h2 class="section__title">What I build for businesses.</h2>
-        <p class="section__lead">End-to-end — from the first wireframe to the live, lightning-fast website your customers love.</p>
-      </div>
-      <div class="services__grid">
-        <article class="service reveal" data-cursor="hover">
-          <div class="service__num">01</div>
-          <h3>Business &amp; Landing Sites</h3>
-          <p>Conversion-driven marketing sites and landing pages that make your brand look premium and drive enquiries.</p>
-          <ul><li>Custom design</li><li>Mobile-first</li><li>Lead capture</li></ul>
-        </article>
-        <article class="service reveal" data-cursor="hover">
-          <div class="service__num">02</div>
-          <h3>E-commerce Stores</h3>
-          <p>Online stores that are fast, easy to manage, and built to sell — with smooth checkout and clean product pages.</p>
-          <ul><li>Product catalogs</li><li>Secure checkout</li><li>Easy to update</li></ul>
-        </article>
-        <article class="service reveal" data-cursor="hover">
-          <div class="service__num">03</div>
-          <h3>Animations &amp; VFX</h3>
-          <p>Scroll effects, micro-interactions, particle backgrounds and motion that make your site feel alive and memorable.</p>
-          <ul><li>Scroll animations</li><li>Interactive UI</li><li>3D &amp; WebGL</li></ul>
-        </article>
-        <article class="service reveal" data-cursor="hover">
-          <div class="service__num">04</div>
-          <h3>SEO &amp; Performance</h3>
-          <p>Technical SEO, blazing speed and best practices so you rank on Google and don't lose visitors to slow loads.</p>
-          <ul><li>Core Web Vitals</li><li>On-page SEO</li><li>Analytics setup</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="section work" id="work">
-      <div class="section__head reveal">
-        <span class="section__kicker">03 — Selected Work</span>
-        <h2 class="section__title">Projects that delivered results.</h2>
-        <p class="section__lead">A few recent builds. Each one designed, coded, and shipped end-to-end.</p>
-      </div>
-      <div class="work__grid">
-        <article class="project reveal" data-cursor="hover">
-          <div class="project__media project__media--1">
-            <span class="project__tag">Landing Page</span>
-            <div class="project__shine"></div>
-          </div>
-          <div class="project__body">
-            <h3>Lumen Studio</h3>
-            <p>A photography studio site with a full-screen animated gallery. Bounce rate dropped 34% after launch.</p>
-            <div class="project__meta"><span>HTML/CSS</span><span>GSAP</span><span>SEO</span></div>
-          </div>
-        </article>
-        <article class="project reveal" data-cursor="hover">
-          <div class="project__media project__media--2">
-            <span class="project__tag">E-commerce</span>
-            <div class="project__shine"></div>
-          </div>
-          <div class="project__body">
-            <h3>Nori Coffee Co.</h3>
-            <p>A modern online store for a local roastery. Online sales up 2.4× in the first three months.</p>
-            <div class="project__meta"><span>Shopify</span><span>JS</span><span>UX</span></div>
-          </div>
-        </article>
-        <article class="project reveal" data-cursor="hover">
-          <div class="project__media project__media--3">
-            <span class="project__tag">Web App</span>
-            <div class="project__shine"></div>
-          </div>
-          <div class="project__body">
-            <h3>FitTrack Dashboard</h3>
-            <p>A clean analytics dashboard for a fitness coach to track clients, with interactive charts and dark mode.</p>
-            <div class="project__meta"><span>React</span><span>Charts</span><span>API</span></div>
-          </div>
-        </article>
-        <article class="project reveal" data-cursor="hover">
-          <div class="project__media project__media--4">
-            <span class="project__tag">Brand Site</span>
-            <div class="project__shine"></div>
-          </div>
-          <div class="project__body">
-            <h3>Apex Fitness</h3>
-            <p>A bold, high-energy gym website with scroll-triggered VFX and a membership sign-up flow.</p>
-            <div class="project__meta"><span>Animation</span><span>Forms</span><span>CMS</span></div>
-          </div>
-        </article>
-      </div>
-      <p class="work__note reveal">Want to see a live demo or your project featured here next? <a href="#contact" data-cursor="hover">Let's build it →</a></p>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section process" id="process">
-      <div class="section__head reveal">
-        <span class="section__kicker">04 — How I Work</span>
-        <h2 class="section__title">A simple, transparent process.</h2>
-      </div>
-      <div class="process__list">
-        <div class="step reveal" data-cursor="hover">
-          <div class="step__num">01</div>
-          <div class="step__content"><h3>Discovery</h3><p>We talk about your business, goals, and what success looks like. I learn your brand inside out.</p></div>
+    <section class="section" id="services">
+      <div class="section__label">what I do</div>
+      <div class="services">
+        <div class="svc">
+          <span class="svc__num">01</span>
+          <h3>Business & landing sites</h3>
+          <p>Custom design, mobile-first, built to convert visitors into paying customers. No templates.</p>
         </div>
-        <div class="step reveal" data-cursor="hover">
-          <div class="step__num">02</div>
-          <div class="step__content"><h3>Design</h3><p>I craft a custom design tailored to your audience. You review and we refine until it's perfect.</p></div>
+        <div class="svc">
+          <span class="svc__num">02</span>
+          <h3>E-commerce stores</h3>
+          <p>Online stores that load fast, feel premium, and actually sell. Smooth checkout. Easy to manage.</p>
         </div>
-        <div class="step reveal" data-cursor="hover">
-          <div class="step__num">03</div>
-          <div class="step__content"><h3>Build</h3><p>I code it to be fast, responsive, and pixel-perfect — with the animations that make it stand out.</p></div>
+        <div class="svc">
+          <span class="svc__num">03</span>
+          <h3>Animations & interactions</h3>
+          <p>Scroll effects, micro-interactions, canvas VFX — the stuff that makes people say "wait, how?"</p>
         </div>
-        <div class="step reveal" data-cursor="hover">
-          <div class="step__num">04</div>
-          <div class="step__content"><h3>Launch &amp; Support</h3><p>We go live. I handle deployment, SEO, and stick around to make sure everything runs smoothly.</p></div>
+        <div class="svc">
+          <span class="svc__num">04</span>
+          <h3>Speed & SEO</h3>
+          <p>Core Web Vitals, on-page SEO, fast loads. You rank higher. You lose fewer visitors. Simple.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section skills" id="skills">
-      <div class="section__head reveal">
-        <span class="section__kicker">05 — Toolkit</span>
-        <h2 class="section__title">The stack I build with.</h2>
-      </div>
-      <div class="skills__grid">
-        <div class="skill reveal" data-cursor="hover"><span>HTML5</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>CSS / Sass</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>JavaScript</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>TypeScript</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>React</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>Next.js</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>Node.js</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>GSAP</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>Three.js</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>Tailwind</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>Figma</span></div>
-        <div class="skill reveal" data-cursor="hover"><span>Shopify</span></div>
       </div>
     </section>
 
     <!-- TESTIMONIALS -->
-    <section class="section testimonials" id="testimonials">
-      <div class="section__head reveal">
-        <span class="section__kicker">06 — Testimonials</span>
-        <h2 class="section__title">What clients say.</h2>
-      </div>
-      <div class="testimonials__grid">
-        <figure class="testimonial reveal" data-cursor="hover">
-          <div class="testimonial__stars">★★★★★</div>
-          <blockquote>"I genuinely couldn't believe a teenager built this. The site is faster and looks ten times more professional than what an agency quoted me triple for."</blockquote>
-          <figcaption><span class="testimonial__avatar">SM</span><span><strong>Sarah M.</strong><small>Owner, Lumen Studio</small></span></figcaption>
+    <section class="section" id="testimonials">
+      <div class="section__label">what they say</div>
+      <div class="quotes">
+        <figure class="quote" id="quote1">
+          <blockquote>"I genuinely couldn't believe a teenager built this. The site is faster and more professional than what an agency quoted us triple for."</blockquote>
+          <figcaption>— Sarah M., Lumen Studio</figcaption>
         </figure>
-        <figure class="testimonial reveal" data-cursor="hover">
-          <div class="testimonial__stars">★★★★★</div>
-          <blockquote>"Zoro understood exactly what my brand needed. Sales more than doubled within months of the new store going live. Worth every penny."</blockquote>
-          <figcaption><span class="testimonial__avatar">DK</span><span><strong>David K.</strong><small>Founder, Nori Coffee Co.</small></span></figcaption>
+        <figure class="quote" id="quote2">
+          <blockquote>"Zoro understood exactly what my brand needed. Sales more than doubled. Worth every penny."</blockquote>
+          <figcaption>— David K., Nori Coffee Co.</figcaption>
         </figure>
-        <figure class="testimonial reveal" data-cursor="hover">
-          <div class="testimonial__stars">★★★★★</div>
-          <blockquote>"Communication was flawless, deadlines were hit, and the animations are unreal. I've already recommended him to three other business owners."</blockquote>
-          <figcaption><span class="testimonial__avatar">AR</span><span><strong>Aisha R.</strong><small>Manager, Apex Fitness</small></span></figcaption>
+        <figure class="quote" id="quote3">
+          <blockquote>"Deadlines hit. Communication flawless. Animations are unreal. I've referred him to three other owners."</blockquote>
+          <figcaption>— Aisha R., Apex Fitness</figcaption>
         </figure>
       </div>
     </section>
 
     <!-- PRICING -->
-    <section class="section pricing" id="pricing">
-      <div class="section__head reveal">
-        <span class="section__kicker">07 — Pricing</span>
-        <h2 class="section__title">Clear pricing, no surprises.</h2>
-        <p class="section__lead">Every project is custom, but here's a starting point. Final quote after we talk.</p>
+    <section class="section" id="pricing">
+      <div class="section__label">pricing</div>
+      <div class="pricing">
+        <h2>Projects start at <span class="highlight">$499</span>.</h2>
+        <p>
+          Most businesses land between $1,200–$2,500 for a full custom site.
+          E-commerce starts higher. I'll scope it honestly after we talk — no hidden fees, no surprise invoices.
+          If budget's tight, I'll tell you upfront what's possible.
+        </p>
+        <a href="#contact" class="btn">get a free quote →</a>
       </div>
-      <div class="pricing__grid">
-        <div class="plan reveal" data-cursor="hover">
-          <h3 class="plan__name">Starter</h3>
-          <div class="plan__price"><span class="plan__from">from</span>$499</div>
-          <p class="plan__for">For a sharp one-page presence.</p>
-          <ul>
-            <li>1-page landing site</li>
-            <li>Custom responsive design</li>
-            <li>Basic animations</li>
-            <li>Contact form</li>
-            <li>Basic SEO setup</li>
-          </ul>
-          <a href="#contact" class="btn btn--ghost btn--full" data-cursor="hover">Get started</a>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process">
+      <div class="section__label">how it works</div>
+      <div class="process">
+        <div class="proc">
+          <span class="proc__num">01</span>
+          <div><h3>We talk</h3><p>You tell me what your business does, what's not working, and what good looks like.</p></div>
         </div>
-        <div class="plan plan--featured reveal" data-cursor="hover">
-          <div class="plan__badge">Most popular</div>
-          <h3 class="plan__name">Business</h3>
-          <div class="plan__price"><span class="plan__from">from</span>$1,299</div>
-          <p class="plan__for">For growing brands that need it all.</p>
-          <ul>
-            <li>Up to 6 pages</li>
-            <li>Premium custom design</li>
-            <li>Advanced animations &amp; VFX</li>
-            <li>CMS so you can edit content</li>
-            <li>Full SEO &amp; analytics</li>
-            <li>Speed optimization</li>
-          </ul>
-          <a href="#contact" class="btn btn--primary btn--full" data-cursor="hover">Start a project</a>
+        <div class="proc">
+          <span class="proc__num">02</span>
+          <div><h3>I design</h3><p>You get a custom concept. We iterate until you love it. No extra charge for revisions.</p></div>
         </div>
-        <div class="plan reveal" data-cursor="hover">
-          <h3 class="plan__name">E-commerce</h3>
-          <div class="plan__price"><span class="plan__from">from</span>$2,499</div>
-          <p class="plan__for">For selling online, done right.</p>
-          <ul>
-            <li>Full online store</li>
-            <li>Product &amp; checkout setup</li>
-            <li>Payment integration</li>
-            <li>Inventory management</li>
-            <li>Everything in Business</li>
-          </ul>
-          <a href="#contact" class="btn btn--ghost btn--full" data-cursor="hover">Get a quote</a>
+        <div class="proc">
+          <span class="proc__num">03</span>
+          <div><h3>I build</h3><p>I code it by hand. Fast, responsive, animated. You see progress along the way.</p></div>
+        </div>
+        <div class="proc">
+          <span class="proc__num">04</span>
+          <div><h3>You launch</h3><p>I handle deployment, DNS, analytics. You get the keys and I stick around if you need me.</p></div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section contact" id="contact">
-      <div class="contact__inner reveal">
-        <span class="section__kicker">08 — Contact</span>
-        <h2 class="contact__title">Let's build something<br /><span class="hero__word--grad">your customers remember.</span></h2>
-        <p class="contact__lead">Tell me about your business and what you need. I reply within 24 hours.</p>
+    <section class="section" id="contact">
+      <div class="section__label">let's talk</div>
+      <div class="contact">
+        <h2>Got a project?<br />Let's make it <span class="highlight">happen</span>.</h2>
+        <p>Tell me what you need. I reply within 24 hours. No sales pitch — just a straight conversation about what I can build for you.</p>
         <form class="contact__form" id="contactForm" novalidate>
-          <div class="field">
-            <input type="text" id="name" name="name" required placeholder=" " data-cursor="hover" />
-            <label for="name">Your name</label>
-          </div>
-          <div class="field">
-            <input type="email" id="email" name="email" required placeholder=" " data-cursor="hover" />
-            <label for="email">Email address</label>
-          </div>
-          <div class="field field--full">
-            <textarea id="message" name="message" rows="4" required placeholder=" " data-cursor="hover"></textarea>
-            <label for="message">Tell me about your project</label>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full" data-cursor="hover">
-            Send message
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          <input type="text" name="name" placeholder="your name" required />
+          <input type="email" name="email" placeholder="your email" required />
+          <textarea name="message" rows="4" placeholder="tell me about your project..." required></textarea>
+          <button type="submit" class="btn">send it →</button>
           <p class="contact__status" id="formStatus" role="status"></p>
         </form>
         <div class="contact__alt">
-          <span>Or reach me directly:</span>
-          <a href="mailto:hello@zoro.dev" data-cursor="hover">hello@zoro.dev</a>
+          or just email me — <a href="mailto:hello@zoro.dev">hello@zoro.dev</a>
         </div>
       </div>
     </section>
@@ -397,15 +273,14 @@
 
   <footer class="footer">
     <div class="footer__inner">
-      <div class="footer__brand">ZORO<span class="nav__logo-dot">.</span></div>
-      <p class="footer__tag">Web developer &amp; designer building fast, modern websites for businesses.</p>
-      <div class="footer__socials">
-        <a href="#" data-cursor="hover" aria-label="GitHub">GitHub</a>
-        <a href="#" data-cursor="hover" aria-label="LinkedIn">LinkedIn</a>
-        <a href="#" data-cursor="hover" aria-label="Instagram">Instagram</a>
-        <a href="#" data-cursor="hover" aria-label="X">X</a>
+      <span class="footer__brand">zoro<span>.</span></span>
+      <div class="footer__links">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
       </div>
-      <p class="footer__copy">© <span id="year"></span> Zoro. Designed &amp; built from scratch. Back to <a href="#home" data-cursor="hover">top ↑</a></p>
+      <span class="footer__copy">© <span id="year"></span> · built from scratch, obviously.</span>
     </div>
   </footer>
 
